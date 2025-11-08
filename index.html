@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para minha princesa 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffc0cb, #ffb6c1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+    }
+
+    #start {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+      transition: transform 0.3s, background-color 0.3s;
+      animation: pulse 2s infinite;
+    }
+
+    #start:hover {
+      transform: scale(1.1);
+      background-color: #ff85c1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    #mensagem {
+      display: none;
+      color: #fff;
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.6;
+      padding: 20px;
+      animation: fadeIn 1.5s ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .coracao {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      animation: subir 6s linear infinite;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="start">Clique aqui, meu amor 💕</button>
+  <div id="mensagem"></div>
+
+  <script>
+    const frases = [
+      "Oi, minha princesa 💖",
+      "Quero que saiba o quanto você é especial pra mim...",
+      "Cada momento contigo é um pedacinho do paraíso 🌹",
+      "Você é o motivo do meu sorriso todos os dias 😍",
+      "E pra terminar...",
+      "Eu te amo, Gabriela 💘"
+    ];
+
+    const botao = document.getElementById('start');
+    const mensagem = document.getElementById('mensagem');
+
+    botao.addEventListener('click', () => {
+      botao.style.display = 'none';
+      mensagem.style.display = 'block';
+      mostrarFrases();
+      gerarCorações();
+    });
+
+    function mostrarFrases() {
+      let i = 0;
+      const intervalo = setInterval(() => {
+        if (i < frases.length) {
+          mensagem.innerHTML = frases[i];
+          i++;
+        } else {
+          clearInterval(intervalo);
+        }
+      }, 2500);
+    }
+
+    function gerarCorações() {
+      setInterval(() => {
+        const coracao = document.createElement('div');
+        coracao.classList.add('coracao');
+        coracao.textContent = '💖';
+        coracao.style.left = Math.random() * 100 + 'vw';
+        coracao.style.fontSize = Math.random() * 20 + 20 + 'px';
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+          coracao.remove();
+        }, 6000);
+      }, 400);
+    }
+  </script>
+</body>
+</html>
